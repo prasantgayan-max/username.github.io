@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mini Jump Game</title>
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  background:black;
+}
+#player{
+  width:40px;
+  height:40px;
+  background:lime;
+  position:absolute;
+  bottom:0;
+  left:50px;
+}
+#obstacle{
+  width:30px;
+  height:60px;
+  background:red;
+  position:absolute;
+  bottom:0;
+  right:-30px;
+  animation:move 2s linear infinite;
+}
+@keyframes move{
+  from{ right:-30px;}
+  to{ right:100%;}
+}
+.jump{
+  animation:jump 0.5s ease;
+}
+@keyframes jump{
+  0%{bottom:0;}
+  50%{bottom:120px;}
+  100%{bottom:0;}
+}
+</style>
+</head>
+<body onclick="jump()">
+<div id="player"></div>
+<div id="obstacle"></div>
+
+<script>
+let player = document.getElementById("player");
+let obstacle = document.getElementById("obstacle");
+
+function jump(){
+  if(!player.classList.contains("jump")){
+    player.classList.add("jump");
+    setTimeout(()=>player.classList.remove("jump"),500);
+  }
+}
+
+setInterval(function(){
+  let playerBottom = parseInt(window.getComputedStyle(player).getPropertyValue("bottom"));
+  let obstacleRight = parseInt(window.getComputedStyle(obstacle).getPropertyValue("right"));
+
+  if(obstacleRight > window.innerWidth-120 && obstacleRight < window.innerWidth-80 && playerBottom < 50){
+    alert("Game Over 😅");
+    location.reload();
+  }
+},10);
+</script>
+</body>
+</html>
